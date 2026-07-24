@@ -1,0 +1,19 @@
+[build-system]
+requires = ["uv-build==0.11.31"]
+build-backend = "uv_build"
+
+[project]
+name = "wishlist-server"
+version = "0.1.0"
+requires-python = "~=3.14.5"
+dependencies = [
+  "cryptography~=49.0.0",
+  "fastapi~=0.139.2",
+  "granian[reload]~=2.7.9",
+  "otpauth~=2.2.1",
+  "qrcode~=8.2",
+  "sqlmodel~=0.0.39",
+]
+
+[project.scripts]
+wishlist-server = "wishlist_server.__main__:main"

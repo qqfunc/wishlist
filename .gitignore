@@ -1,0 +1,52 @@
+# General
+dist/
+.env
+
+# Python
+__pycache__/
+*.egg-info/
+.venv/
+
+# Node.js
+node_modules/
+
+# TypeScript
+*.tsbuildinfo
+
+# React Router
+.react-router/
+
+# Task
+Taskfile.yml
+taskfile.yml
+Taskfile.yaml
+taskfile.yaml
+
+# Lefthook
+/.lefthook-local/
+/.lefthook-local.yml
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+
+# Agents
+.agents/skills/*
+
+# APM
+apm_modules/
+apm.lock.yaml
+
+# Claude
+.claude/skills/*
+
+# Windows
+desktop.ini
+Thumbs.db
+
+# macOS
+.DS_Store

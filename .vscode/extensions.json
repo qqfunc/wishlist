@@ -1,0 +1,18 @@
+{
+  "recommendations": [
+    "astral-sh.ty",
+    "charliermarsh.ruff",
+    "EditorConfig.EditorConfig",
+    "github.vscode-github-actions",
+    "ms-azuretools.vscode-containers",
+    "ms-azuretools.vscode-docker",
+    "ms-python.vscode-pylance",
+    "ms-python.python",
+    "ms-python.vscode-python-envs",
+    "oxc.oxc-vscode",
+    "task.vscode-task",
+    "tombi-toml.tombi",
+    "vitest.explorer",
+    "redhat.vscode-yaml"
+  ]
+}
