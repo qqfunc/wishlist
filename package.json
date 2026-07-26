@@ -1,0 +1,31 @@
+{
+  "name": "wishlist",
+  "private": true,
+  "workspaces": [
+    "web"
+  ],
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -b"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "^0.0.78",
+    "@tsconfig/recommended": "^1.0.13",
+    "chrome-devtools-mcp": "^1.6.0",
+    "knip": "^6.27.0",
+    "oxfmt": "^0.60.0",
+    "oxlint": "^1.75.0",
+    "oxlint-tsgolint": "^7.0.2001",
+    "typescript": "^7.0.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "onFail": "error"
+    },
+    "runtime": {
+      "name": "node",
+      "onFail": "error"
+    }
+  }
+}

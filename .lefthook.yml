@@ -1,0 +1,11 @@
+# $schema: https://raw.githubusercontent.com/evilmartians/lefthook/refs/heads/master/schema.json
+
+pre-commit:
+  jobs:
+    - name: Run Checks
+      run: task check
+
+commit-msg:
+  jobs:
+    - name: Committed
+      run: uv run committed --commit-file ./.git/COMMIT_EDITMSG

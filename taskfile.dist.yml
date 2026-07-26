@@ -1,0 +1,124 @@
+# $schema: https://taskfile.dev/schema.json
+
+version: "3"
+
+tasks:
+  default:
+    cmds:
+      - uv sync
+      - bun i
+      - uv run lefthook install
+    desc: Setup the project environment
+
+  start-web:
+    dir: ./web
+    cmd: bun start
+    desc: Start the web frontend server
+
+  check:
+    deps:
+      - editorconfig-checker
+      - typos
+      - ruff-check
+      - ruff-format-check
+      - ty
+      - typescript
+      - oxlint
+      - oxfmt-check
+      - check-bun-lockfile
+      - check-uv-lockfile
+    desc: Run all checks
+
+  fix:
+    cmds:
+      - task: editorconfig-checker
+      - task: typos-write
+      - task: ruff-check-fix
+      - task: ruff-format
+      - task: ty
+      - task: typescript
+      - task: oxlint-fix
+      - task: oxfmt
+      - task: update-bun-lockfile
+      - task: update-uv-lockfile
+    desc: Run all fixes
+
+  # Tool-specific Tasks
+
+  editorconfig-checker:
+    cmd: uv run ec
+    desc: Run EditorConfig Checker
+
+  typos:
+    cmd: uv run typos -q
+    desc: Run Typos
+
+  typos-write:
+    cmd: uv run typos -wq
+    desc: Run Typos with auto-fix
+
+  ruff-check:
+    cmd: uv run ruff check -q
+    desc: Run Ruff Check
+
+  ruff-check-fix:
+    cmd: uv run ruff check --fix -q
+    desc: Run Ruff Check with auto-fix
+
+  ruff-format:
+    cmd: uv run ruff format -q
+    desc: Run Ruff Format
+
+  ruff-format-check:
+    cmd: uv run ruff format --check -q
+    desc: Run Ruff Format without making changes
+
+  ty:
+    cmd: uv run ty check -q
+    desc: Run ty
+
+  typescript:
+    cmds:
+      - bun run --silent typecheck
+      - bun run --silent --workspaces typecheck
+    desc: Run TypeScript Compiler
+
+  oxlint:
+    cmd: bun run oxlint
+    desc: Run Oxlint
+
+  oxlint-fix:
+    cmd: bun run oxlint --fix
+    desc: Run Oxlint with auto-fix
+
+  oxfmt:
+    cmd: bun run oxfmt
+    desc: Run Oxfmt
+
+  oxfmt-check:
+    cmd: bun run oxfmt --check
+    desc: Run Oxfmt without making changes
+
+  knip:
+    cmd: bun run knip -s
+    desc: Run Knip
+
+  knip-fix:
+    cmd: bun run knip -s --fix
+    desc: Run Knip with auto-fix
+
+  check-bun-lockfile:
+    cmd: bun i --frozen-lockfile --lockfile-only --dry-run --silent
+    desc: Check Bun Lockfile
+
+  update-bun-lockfile:
+    cmd: bun i --lockfile-only --silent
+    desc: Update Bun Lockfile
+
+  check-uv-lockfile:
+    cmd: uv lock --check -q
+    desc: Check uv Lockfile
+
+  update-uv-lockfile:
+    cmd: uv lock -q
+    desc: Update uv Lockfile

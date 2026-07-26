@@ -1,0 +1,6 @@
+#:schema https://raw.githubusercontent.com/crate-ci/committed/master/config.schema.json
+
+style = "conventional"
+subject_capitalized = false
+allowed_types = ["build", "chore", "ci", "docs", "feat", "fix", "perf", "refactor", "style", "test"]
+allowed_scopes = ["git", "db", "deps", "docker", "server", "web"]

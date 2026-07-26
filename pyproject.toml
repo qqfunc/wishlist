@@ -1,0 +1,44 @@
+[project]
+name = "service-tracker"
+version = "0.1.0"
+requires-python = "~=3.14.5"
+dependencies = ["wishlist-server"]
+
+[dependency-groups]
+dev = [
+  "committed==1.1.11",
+  "editorconfig-checker==3.6.1",
+  "lefthook==2.1.10",
+  "ruff==0.15.22",
+  "ty==0.0.61",
+  "typos==1.48.0",
+]
+
+[tool.ruff]
+line-length = 79
+format.docstring-code-format = true
+format.docstring-code-line-length = 72
+lint.select = ["ALL"]
+lint.ignore = [
+  "S104", # hardcoded-bind-all-interfaces
+  "INP001", # implicit-namespace-package
+  "D203", # one-blank-line-before-class
+  "D213", # multi-line-summary-second-line
+]
+lint.per-file-ignores."tests/**.py" = [
+  "S101", # assert
+]
+lint.pycodestyle.max-doc-length = 72
+
+[tool.ty]
+terminal.error-on-warning = true
+
+[tool.typos]
+files.extend-exclude = ["apm.lock.yaml", "bun.lock", "uv.lock"]
+default.unicode = false
+
+[tool.uv.sources]
+wishlist-server = { workspace = true }
+
+[tool.uv.workspace]
+members = ["server"]

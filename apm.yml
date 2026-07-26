@@ -1,0 +1,41 @@
+name: wishlist
+version: 0.1.0
+target:
+  - copilot
+  - claude
+  - cursor
+  - opencode
+  - codex
+  - antigravity
+  - windsurf
+  - kiro
+  - agent-skills
+dependencies:
+  apm:
+    - googlechrome/modern-web-guidance#v0.0.177
+  mcp:
+    - name: chrome-devtools-mcp
+      transport: stdio
+      args: [run, chrome-devtools-mcp]
+      registry: false
+      command: bun
+    - name: playwright-mcp
+      transport: stdio
+      args: [run, playwright-mcp]
+      registry: false
+      command: bun
+  lsp:
+    - name: ty
+      command: uv
+      extensionToLanguage:
+        ".py": python
+      args: [run, ty, server]
+      transport: stdio
+    - name: typescript
+      command: bun
+      extensionToLanguage:
+        ".ts": typescript
+        ".tsx": typescriptreact
+      args: [run, tsc, --lsp, --stdio]
+      transport: stdio
+includes: auto

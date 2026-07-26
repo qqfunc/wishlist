@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": ["@tsconfig/recommended/tsconfig", "@tsconfig/vite-react/tsconfig"],
+  "include": ["src", ".react-router/types/**/*"],
+  "compilerOptions": {
+    "rootDirs": [".", "./.react-router/types"],
+    "types": ["node", "vite/client"],
+    "composite": true
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "chrome-devtools-mcp": {
+      "command": "bun",
+      "args": ["run", "chrome-devtools-mcp"]
+    },
+    "playwright-mcp": {
+      "command": "bun",
+      "args": ["run", "playwright-mcp"]
+    }
+  }
+}

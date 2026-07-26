@@ -1,0 +1,4 @@
+{
+  "$schema": "https://raw.githubusercontent.com/editorconfig-checker/editorconfig-checker/refs/heads/main/.editorconfig-checker.schema.json",
+  "Exclude": ["apm.lock.yaml", "bun.lock"]
+}
